@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseños Shop - #1 FiveM, Discord & Gaming Store</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Three.js Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Music Player - Don Omar Playlist -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-btn-small" onclick="prevSong()" title="Anterior">⏮️</button>
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play/Pause">▶️</button>
+        <button class="music-btn-small" onclick="nextSong()" title="Siguiente">⏭️</button>
+        <div class="music-info">
+            <span class="music-title" id="musicTitle">🎵 Conteo</span>
+            <span class="music-artist" id="musicArtist">Don Omar</span>
+            <span id="musicStatus" style="font-size:0.7rem; color:var(--secondary);"></span>
+        </div>
+        <div class="music-visualizer paused" id="musicVisualizer">
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="Diseños Shop" class="logo-3d">
+            <span class="brand-text">Diseños Shop</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#features">Por qué Nosotros</a></li>
+            <li><a href="#testimonios">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="https://discord.gg/Ehvpfu9zyB" target="_blank" class="discord-btn">💬 Discord</a>
+            <button class="cart-btn" onclick="toggleCart()">
+                <span>🛒 Carrito</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">🔥 #1 Tienda FiveM & Gaming</div>
+            <img src="assets/logo.png" alt="Diseños Shop Logo" class="hero-logo">
+            <h1>Diseños Shop</h1>
+            <p class="hero-subtitle">Control Your Game. Dominate Your Server.</p>
+            <p class="hero-desc">
+                La tienda #1 en FiveM, Discord, Steam, Rockstar y generadores de cuentas. 
+                Calidad premium, precios insuperables y entrega instantánea automática.
+            </p>
+            <div class="hero-buttons">
+                <a href="#productos" class="btn-primary">🚀 Ver Catálogo</a>
+                <a href="https://discord.gg/Ehvpfu9zyB" target="_blank" class="btn-secondary">💬 Unirse al Discord</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            🔥 DISEÑOS SHOP — MENUS FIVEM — LUA EXECUTORS — SPOOFERS — DISCORD TOOLS — CUENTAS STEAM — CUENTAS ROCKSTAR — GENERADORES — SERVER FILES — SCRIPTS — ANTICHEATS BYPASS — 24/7 SUPPORT — INSTANT DELIVERY — 
+            🔥 DISEÑOS SHOP — MENUS FIVEM — LUA EXECUTORS — SPOOFERS — DISCORD TOOLS — CUENTAS STEAM — CUENTAS ROCKSTAR — GENERADORES — SERVER FILES — SCRIPTS — ANTICHEATS BYPASS — 24/7 SUPPORT — INSTANT DELIVERY — 
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number" id="stat1">0</div>
+            <div class="stat-label">Clientes Satisfechos</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="stat2">0</div>
+            <div class="stat-label">Productos Vendidos</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="stat3">0</div>
+            <div class="stat-label">Reviews 5 Estrellas</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="stat4">0</div>
+            <div class="stat-label">Uptime Garantizado</div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-section" id="productos">
+        <h2 class="section-title fade-in">Catálogo Premium</h2>
+        <p class="section-subtitle fade-in">La mayor variedad de productos para FiveM, Discord y Gaming. Todos con descuentos exclusivos.</p>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterProducts('all')">🔥 Todos</button>
+            <button class="tab-btn" onclick="filterProducts('fivem')">🎯 FiveM Cheats</button>
+            <button class="tab-btn" onclick="filterProducts('discord')">💬 Discord Tools</button>
+            <button class="tab-btn" onclick="filterProducts('accounts')">👤 Cuentas</button>
+            <button class="tab-btn" onclick="filterProducts('server')">🏗️ Server Files</button>
+            <button class="tab-btn" onclick="filterProducts('other')">🎮 Otros</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <h2 class="section-title fade-in">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle fade-in">Miles de clientes confían en Diseños Shop por nuestra calidad y servicio inigualables.</p>
+
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <span class="feature-icon">⚡</span>
+                <h3 class="feature-title">Entrega Instantánea</h3>
+                <p class="feature-desc">Recibe tus productos automáticamente después del pago. Sistema automatizado 24/7 sin esperas.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <span class="feature-icon">🛡️</span>
+                <h3 class="feature-title">100% Anti-Detectado</h3>
+                <p class="feature-desc">Todos nuestros productos pasan por testing riguroso. Bypass de anti-cheats garantizado y updates constantes.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <span class="feature-icon">💎</span>
+                <h3 class="feature-title">Calidad Premium</h3>
+                <p class="feature-desc">Trabajamos solo con los mejores desarrolladores. Código limpio, optimizado y sin bloatware.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <span class="feature-icon">🎧</span>
+                <h3 class="feature-title">Soporte 24/7</h3>
+                <p class="feature-desc">Nuestro equipo de soporte está disponible en Discord las 24 horas. Respuesta en menos de 5 minutos.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <span class="feature-icon">💰</span>
+                <h3 class="feature-title">Mejores Precios</h3>
+                <p class="feature-desc">Precios competitivos con descuentos de hasta 70%. Garantía de mejor precio del mercado.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <span class="feature-icon">🔄</span>
+                <h3 class="feature-title">Updates Constantes</h3>
+                <p class="feature-desc">Actualizaciones automáticas para mantener todo funcionando. Nunca te quedas atrás de parches.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <span class="feature-icon">🔒</span>
+                <h3 class="feature-title">Pago Seguro</h3>
+                <p class="feature-desc">PayPal protegido con Buyer Protection. Transacciones encriptadas y 100% seguras.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <span class="feature-icon">🎁</span>
+                <h3 class="feature-title">Bonos Exclusivos</h3>
+                <p class="feature-desc">Regalos y bonos para clientes frecuentes. Sorteos semanales en nuestro Discord.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonios">
+        <h2 class="section-title fade-in">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle fade-in">Reviews verificadas de clientes reales de nuestra comunidad.</p>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"El mejor menu de FiveM que he probado. Llevo 3 meses usando Diseños Menu Pro y cero bans. El soporte es increíble, me ayudaron a configurarlo en 10 minutos."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">X</div>
+                    <div class="author-info">
+                        <h4>xShadow_</h4>
+                        <p>Cliente desde 2025</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Compré el spoofer y funcionó perfecto. Me habían banneado HWID y en 5 minutos estaba jugando de nuevo. 100% recomendado, Caler_.kng es un crack."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">R</div>
+                    <div class="author-info">
+                        <h4>ReaperGG</h4>
+                        <p>Cliente desde 2026</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"La base de servidor que compré vale cada centavo. Trae ESX, QBCore, mapeos y scripts premium. Mi servidor ya tiene 200+ jugadores diarios. Gracias Diseños Shop!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">M</div>
+                    <div class="author-info">
+                        <h4>MafiaRP_Owner</h4>
+                        <p>Cliente desde 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="pagos">
+        <h2 class="section-title fade-in">Métodos de Pago</h2>
+        <p class="section-subtitle fade-in">Pagos seguros, rápidos y protegidos. Elige tu método preferido.</p>
+
+        <div class="payment-methods">
+            <div class="payment-card paypal" onclick="showPaypalInfo()">
+                <div class="payment-icon">💳</div>
+                <div class="payment-name">PayPal</div>
+                <div class="payment-info">Limaadecuada@gmail.com<br>Protección de compra</div>
+            </div>
+            <div class="payment-card">
+                <div class="payment-icon">💎</div>
+                <div class="payment-name">Tarjeta</div>
+                <div class="payment-info">Visa / Mastercard<br>Stripe Secure</div>
+            </div>
+            <div class="payment-card">
+                <div class="payment-icon">₿</div>
+                <div class="payment-name">Crypto</div>
+                <div class="payment-info">BTC / ETH / USDT<br>Anónimo & Rápido</div>
+            </div>
+            <div class="payment-card">
+                <div class="payment-icon">🎁</div>
+                <div class="payment-name">Gift Cards</div>
+                <div class="payment-info">Steam / Amazon<br>Contactar al Discord</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <h2 class="section-title fade-in">Preguntas Frecuentes</h2>
+        <p class="section-subtitle fade-in">Resolvemos tus dudas al instante.</p>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">¿Cómo funciona la entrega instantánea?</div>
+            <div class="faq-answer">Después de completar tu pago por PayPal (Limaadecuada@gmail.com), recibirás automáticamente un email con tus productos y las instrucciones de instalación. El proceso tarda menos de 2 minutos.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">¿Es seguro usar los menus de FiveM?</div>
+            <div class="faq-answer">Todos nuestros productos son testeados exhaustivamente contra los principales anti-cheats (FiveGuard, TxAdmin, etc). Ofrecemos updates gratuitos si hay parches de seguridad.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">¿Qué pago si tengo problemas?</div>
+            <div class="faq-answer">Nuestro soporte 24/7 en Discord (discord.gg/Ehvpfu9zyB) te ayudará con cualquier problema. También puedes contactar a Caler_.kng directamente por Discord o Instagram @Kgzzz._67.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">¿Ofrecen reembolsos?</div>
+            <div class="faq-answer">Sí, ofrecemos garantía de 48 horas. Si el producto no funciona como se describe, te reembolsamos el 100% sin preguntas. Tu satisfacción es nuestra prioridad.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">¿Cómo contacto al soporte?</div>
+            <div class="faq-answer">Únete a nuestro Discord: discord.gg/Ehvpfu9zyB. Allí encontrarás canales de soporte, tickets y chat directo con nuestro equipo. Respuesta promedio: 3 minutos.</div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Tu Carrito</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Tu carrito está vacío</p>
+                <p style="font-size: 0.85rem; margin-top: 10px;">Añade productos del catálogo</p>
+            </div>
+        </div>
+        <div class="cart-total" id="cartTotal" style="display: none;">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">$0.00</span>
+            </div>
+            <div class="total-row discount">
+                <span>Descuento aplicado:</span>
+                <span id="discount">-$0.00</span>
+            </div>
+            <div class="total-row final">
+                <span>Total a pagar:</span>
+                <span id="total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                💳 Pagar con PayPal
+            </button>
+            <div class="paypal-info">
+                <strong>PayPal:</strong> Limaadecuada@gmail.com<br>
+                <small>Serás redirigido a PayPal para completar el pago</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span class="notification-icon">✓</span>
+        <span id="notificationText">Producto añadido al carrito</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🔮 Diseños Shop</h3>
+                <p>Tu tienda #1 para FiveM, Discord y gaming. Calidad premium garantizada con entrega instantánea.</p>
+                <div class="social-links">
+                    <a href="https://discord.gg/Ehvpfu9zyB" target="_blank" title="Discord">💬</a>
+                    <a href="https://instagram.com/Kgzzz._67" target="_blank" title="Instagram">📸</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="YouTube">▶️</a>
+                    <a href="#" title="TikTok">🎵</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>🛍️ Productos</h3>
+                <a href="#productos">FiveM Menus & Cheats</a>
+                <a href="#productos">Lua Executors</a>
+                <a href="#productos">HWID Spoofers</a>
+                <a href="#productos">Discord Tools</a>
+                <a href="#productos">Cuentas Premium</a>
+                <a href="#productos">Server Files & Scripts</a>
+            </div>
+            <div class="footer-section">
+                <h3>🎧 Soporte</h3>
+                <a href="https://discord.gg/Ehvpfu9zyB">Discord Server</a>
+                <a href="#faq">Preguntas Frecuentes</a>
+                <a href="terms.html">Términos de Servicio</a>
+                <a href="privacy.html">Política de Privacidad</a>
+                <a href="terms.html#garantia">Garantía de Reembolso</a>
+            </div>
+            <div class="footer-section">
+                <h3>📞 Contacto</h3>
+                <p>Discord: <strong>Caler_.kng</strong></p>
+                <p>Instagram: <strong>@Kgzzz._67</strong></p>
+                <p>Email: <strong>Limaadecuada@gmail.com</strong></p>
+                <p>Server: <a href="https://discord.gg/Ehvpfu9zyB">discord.gg/Ehvpfu9zyB</a></p>
+                <p style="margin-top: 15px; color: var(--secondary);">Respuesta promedio: 3 minutos</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Diseños Shop. Todos los derechos reservados. | Hecho con 💜 por <strong>Caler_.kng</strong></p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">No afiliado con Rockstar Games, Valve, Discord Inc. o cualquier otra empresa mencionada.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
